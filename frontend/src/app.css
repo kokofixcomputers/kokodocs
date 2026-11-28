@@ -669,3 +669,8 @@ a.brand { color: var(--ink); text-decoration: none; }
 
 .update-notice .update-x { appearance: none; border: 0; background: transparent; color: inherit; opacity: .75; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; margin-right: -6px; touch-action: manipulation; } .update-notice .update-x:hover { opacity: 1; background: rgba(255,255,255,.18); }
 @media (pointer: coarse) { .update-notice .update-x { width: 44px; height: 44px; } }
+
+/* the one-time "support KokoDocs" popup */
+.support-pop p { margin: 0 0 10px; line-height: 1.55; }
+.support-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.support-actions a { text-decoration: none; }

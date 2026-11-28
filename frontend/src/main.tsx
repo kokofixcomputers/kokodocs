@@ -32,6 +32,7 @@ import { NetPill } from './ui/NetStatus'
 import { DesktopBar, installDesktop, isDesktop } from './ui/DesktopBar'
 import { KeyboardFit } from './ui/KeyboardFit'
 import { UpdateNotice } from './ui/UpdateNotice'
+import { SupportPopup } from './ui/SupportPopup'
 import { DecryptingPage } from './zk/Decrypting'
 import { UnlockPage } from './zk/UnlockPage'
 import { installEmojiRecovery } from './emoji'
@@ -104,6 +105,7 @@ if (!ssoPopupLanding()) ReactDOM.createRoot(document.getElementById('root')!).re
         <DialogHost />
         <ExtDialogHost />
         <ZkLock />
+        <SupportPopup />
         <DecryptingPage />
       </AuthProvider>
     </BrowserRouter>

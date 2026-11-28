@@ -576,6 +576,10 @@ The ¶ button in the toolbar of a document or wiki (or ⌘⇧8 / Ctrl+Shift+8, W
 
 The book icon in the top bar (Standard layout and up; otherwise under ⋯) hides everything you edit with: the title bar, the formatting bar, the side panels, the word-count pill and the voice and assistant buttons. The page fills the screen and can't be typed in. A small pill at the top right has **Exit reader mode** and a light/dark switch; **Esc** also exits. The zoom pill and Ctrl/⌘ + F stay. Open a document with `?reader=1` on its link to start in reader mode. Documents only for now (wikis, sheets and slides keep their own bars). Code: `reader` in `editor/DocEditor.tsx`, styles at the end of `editor.css`, the button in `editor/bars.ts`.
 
+## Support popup
+
+A one-time note saying KokoDocs is made by one developer, with a *Support KokoDocs* button (a Stripe donation page, opened in a new tab). It appears 4 seconds after the home page or your documents open, never over a document. Closing it in any way, or choosing to donate, saves `popupDismissed` in this browser's localStorage and it doesn't come back; delete that key to see it again. It ships to self-hosted copies too: change the link or remove `<SupportPopup />` in `main.tsx`. Code: `ui/SupportPopup.tsx`.
+
 ## Read aloud (text to speech)
 
 The speaker button in the top bar of a document or wiki reads the page aloud, or just what you have selected. A floating pill (like the voice typing one) has play and pause, a sentence back and forward, and slower and faster (0.75× to 2×); the sentence being read is highlighted and scrolled into view.
