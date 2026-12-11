@@ -95,7 +95,7 @@
 .pg-break .pg-header::after { right: 0; top: 0; background: radial-gradient(circle at 0 100%, transparent 17.5px, var(--canvas) 18px); }
 
 /* ── prose ── */
-.koko-prose { padding: 0 var(--pad-r, 96px) 0 var(--pad-l, 96px); outline: none; min-height: 100px; font: 400 11pt/1.55 'Inter', sans-serif; color: var(--ink); caret-color: var(--accent); word-wrap: break-word; }
+.koko-prose { padding: 0 var(--pad-r, 96px) 0 var(--pad-l, 96px); outline: none; min-height: 100px; font: 400 11pt/1.55 var(--doc-font, 'Inter', sans-serif); color: var(--ink); caret-color: var(--accent); word-wrap: break-word; }
 .koko-prose > *:not(.pg-first):not(.pg-break):not(.pg-tail) { margin-top: 0; margin-bottom: .75em; }
 .koko-prose p { margin: 0 0 .75em; } .koko-prose p.is-editor-empty::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: var(--faint); }
 .koko-prose h1, .koko-prose h2, .koko-prose h3, .koko-prose h4, .koko-prose h5, .koko-prose h6 { font-family: inherit; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; margin-bottom: .5em; }
@@ -113,6 +113,7 @@
 .koko-prose input[type='checkbox']:hover { border-color: var(--accent); }
 .koko-prose input[type='checkbox']:checked { background: var(--accent); border-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); background-size: 68%; background-position: center; background-repeat: no-repeat; animation: pop .2s var(--ease); }
 .koko-prose li[data-checked='true'] > div { text-decoration: line-through; opacity: .55; }
+html.no-strike .koko-prose li[data-checked='true'] > div { text-decoration: none; }   /* Settings → Writing: ticked items are only dimmed */
 .is-readonly input[type='checkbox'] { cursor: not-allowed; opacity: .75; }
 
 /* tables: rounded, modern */

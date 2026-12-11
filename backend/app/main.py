@@ -94,7 +94,7 @@ if os.environ.get("KOKO_CROSS_ORIGIN_ISOLATION") == "1":
         return resp
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.environ.get("KOKO_CORS", "http://localhost:5173,http://127.0.0.1:5173").split(","),
+    allow_origins=os.environ.get("KOKO_CORS", "http://localhost:5173,http://127.0.0.1:5173,tauri://localhost").split(","),
     allow_methods=["*"],
     allow_headers=["*"],
 )

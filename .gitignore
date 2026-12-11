@@ -15,3 +15,10 @@ frontend/src/generated/
 
 # temporary hardcoded relay credentials (never commit)
 backend/app/turn_test.py
+
+# iOS app
+ios/src-tauri/target/
+ios/src-tauri/gen/apple/build/
+ios/src-tauri/gen/apple/Externals/
+ios/www/
+ios/app-icon.png

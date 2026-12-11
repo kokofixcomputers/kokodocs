@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { aiConnected } from '../editor/ai/model'
 import { Plus, Trash2 } from 'lucide-react'
-import { saveSnippets, saveWriting, usePrefs, type Snippet } from '../prefs'
+import { getDefaultFont, saveSnippets, saveWriting, usePrefs, type Snippet } from '../prefs'
+import { DEFAULT_FONT, fontStack, loadFont } from '../fonts'
+import { FontPicker } from '../editor/FontPicker'
+import { Popover } from '../ui/Popover'
+import { ChevronDown } from 'lucide-react'
 import { toast } from '../ui/Toast'
 
 /** Settings → Snippets: type a trigger like ;sig in a document or wiki and it becomes the saved text. */
@@ -21,6 +25,14 @@ export function SnippetsSettings() {
       <div className="st-card">
         <div className="st-row"><div><b>Link previews</b><span>Paste a web address on an empty line and it turns into a player or preview card (YouTube, Vimeo, Spotify, X, GitHub and most other pages). A switch on the preview takes it back to a plain link.</span></div>
           <span className="st-btns"><button type="button" role="switch" aria-checked={writing.linkPreviews} aria-label="Preview links when I paste them" className={`toggle ${writing.linkPreviews ? 'on' : ''}`} onClick={() => saveWriting({ linkPreviews: !writing.linkPreviews }).catch((e) => toast((e as Error).message))} /></span></div>
+        <div className="st-row"><div><b>Default font</b><span>The font text uses unless you choose another one for it, in documents and wiki pages. It only changes how <i>you</i> see unstyled text; a font you pick on purpose stays, and other people still see their own default. Choose Inter to go back.</span></div>
+          <span className="st-btns">
+            <Popover align="end" className="pop-font" trigger={({ toggle }) => <button type="button" className="btn btn-pill btn-soft" onClick={toggle} aria-label="Default font"><span style={{ fontFamily: fontStack(getDefaultFont()) }}>{getDefaultFont()}</span><ChevronDown size={15} /></button>}>
+              {(close) => <FontPicker value={getDefaultFont()} resetLabel={`Back to ${DEFAULT_FONT}`} onReset={() => { close(); void saveWriting({ defaultFont: '' }).catch((e) => toast((e as Error).message)) }}
+                onPick={(f) => { close(); loadFont(f); void saveWriting({ defaultFont: f === DEFAULT_FONT ? '' : f }).catch((e) => toast((e as Error).message)) }} />}
+            </Popover></span></div>
+        <div className="st-row"><div><b>Don't strike through ticked checklist items</b><span>A ticked item is only dimmed, so you can still read it. Turn this off to cross ticked items out.</span></div>
+          <span className="st-btns"><button type="button" role="switch" aria-checked={writing.noStrike} aria-label="Don't strike through ticked checklist items" className={`toggle ${writing.noStrike ? 'on' : ''}`} onClick={() => saveWriting({ noStrike: !writing.noStrike }).catch((e) => toast((e as Error).message))} /></span></div>
       </div>
       <AiHelpers />
       <h2 className="st-sub">Snippets</h2>

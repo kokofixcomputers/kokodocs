@@ -1,5 +1,5 @@
 import { nonPrintKey } from './NonPrinting'
-import { usePrefs } from '../prefs'
+import { getDefaultFont, usePrefs } from '../prefs'
 import { TOOLBAR_ITEMS, useBarLayout } from './bars'
 import { openSettings } from '../ui/settingsStore'
 import { fixFormatting, reportText } from './ai/fixFormatting'
@@ -12,7 +12,6 @@ import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, Baseline, Bold, ChevronDown, Code, Highlighter, ImagePlus, Italic,
   FileCog, Search, Info, Link2, List, ListChecks, KeyboardOff, IndentDecrease, IndentIncrease, ListOrdered, Minus, PanelTop, Paintbrush, Plus, Printer, Quote, Redo2, RemoveFormatting, Strikethrough,
   Subscript, Superscript, Table2, Underline, Undo2, ScanText, Pilcrow, StickyNote, Sparkles, WandSparkles, Sigma, MoreHorizontal, SlidersHorizontal, ArrowDownUp } from 'lucide-react'
-import { DEFAULT_FONT } from '../fonts'
 import { ShapeButton } from './ShapePicker'
 import { useKeyboardOpen } from '../ui/KeyboardFit'
 import { Popover } from '../ui/Popover'
@@ -69,7 +68,7 @@ export function Toolbar({ pageLinks, editor, onImage, onHeaderFooter, onPageSetu
   const painter = useFormatPainter(editor)
   const ts = editor.getAttributes('textStyle')
   const headingLevel = (editor.getAttributes('heading').level as number | undefined) ?? 0
-  const family: string = ts.fontFamily ?? DEFAULT_FONT
+  const family: string = ts.fontFamily ?? getDefaultFont()
   const size: number = ts.fontSize ?? (headingLevel ? HEADING_SIZE[headingLevel] : 11)
   const can = editor.isEditable
   useEffect(() => { const f = () => file.current?.click(); window.addEventListener('koko:pick-image', f); return () => window.removeEventListener('koko:pick-image', f) }, [])
